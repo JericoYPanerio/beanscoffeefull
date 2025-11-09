@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beans Coffee | Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/styles.css" rel="stylesheet" />
+  <link rel="shortcut icon" href="assets/images/mainlogo.png">
+  <link rel="icon" href="assets/images/mainlogo.png">
+  <link rel="apple-touch-icon" href="assets/images/mainlogo.png">
+</head>
+<body>
+  <div style="display:flex; align-items:center; justify-content:center; height:100vh; background-image:url('/assets/images/bglogin.jpg');">
+    <div class="login-card">
+      <h2>Create Account</h2>
+      <input id="regUsername" class="form-control mb-2" placeholder="Username">
+      <div class="input-with-toggle">
+        <input id="regPassword" class="form-control mb-2" placeholder="Password" type="password">
+        <button id="toggleRegPwd" class="pwd-toggle" aria-label="Toggle password visibility">Show</button>
+      </div>
+      <input id="regPhone" class="form-control mb-2" placeholder="Phone Number">
+    <!-- Data Privacy Disclaimer -->
+    <div class="disclaimer" style="background:#fff9f0; border:1px solid #f0e6d8; padding:10px; border-radius:8px; margin:10px 0; font-size:0.92rem; color:#333;">
+      <div style="font-weight:700; margin-bottom:6px;">Data Privacy Disclaimer</div>
+      <div style="font-size:0.9rem; color:#444;">
+            In compliance with the Data Privacy Act of 2012 (Republic Act No. 10173), we are committed to protecting your personal information and privacy. Any data collected from you whether through forms, submissions, surveys, class activities, or other means will be used solely for legitimate academic or administrative purposes.
+          <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
+            <input type="checkbox" id="dpConsent" />
+            <label for="dpConsent" style="font-size:0.92rem;">I have read and agree to the Data Privacy Disclaimer</label>
+          </div>
+        </div>
+
+        <button class="btn-gold w-100" id="regContinue" disabled style="opacity:0.6; cursor:not-allowed">Continue</button>
+      <div style="margin-top:8px; text-align:center;"><a href="login.html">Back to Login</a></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (for modal) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/script/script.js"></script>
+  <script>
+    // toggle password visibility
+    const toggleBtn = document.getElementById('toggleRegPwd');
+    toggleBtn.onclick = function(e){
+      e.preventDefault();
+      const pwd = document.getElementById('regPassword');
+      if(pwd.type === 'password'){ pwd.type='text'; toggleBtn.innerText='Hide'; }
+      else { pwd.type='password'; toggleBtn.innerText='Show'; }
+    };
+
+    document.getElementById('regContinue').onclick = function(){
+      const u = document.getElementById('regUsername').value.trim();
+      const p = document.getElementById('regPassword').value;
+      const ph = document.getElementById('regPhone').value.trim();
+      if(!u||!p||!ph){ showAlert('Please complete all fields','Please complete all fields'); return; }
+      // ensure data privacy consent is checked
+      const consent = document.getElementById('dpConsent').checked;
+      if(!consent){ showAlert('Please agree to the Data Privacy Disclaimer before continuing','Data Privacy Consent Required'); return; }
+      // store registration payload temporarily and go to otp
+      localStorage.setItem('beans_pending_registration', JSON.stringify({username:u,password:p,phone:ph}));
+      // generate OTP and save for verification
+      const otp = generateAndStoreOTPForPhone(ph);
+      console.log('OTP (for testing):', otp);
+      window.location.href = 'otp.html';
+    };
+    
+    // toggle Continue button enabled state based on data privacy checkbox
+    const dp = document.getElementById('dpConsent');
+    const regBtn = document.getElementById('regContinue');
+    dp.addEventListener('change', function(){
+      if(dp.checked){
+        regBtn.disabled = false;
+        regBtn.style.opacity = '1';
+        regBtn.style.cursor = 'pointer';
+        regBtn.classList.add('btn-gold-enabled');
+      } else {
+        regBtn.disabled = true;
+        regBtn.style.opacity = '0.6';
+        regBtn.style.cursor = 'not-allowed';
+        regBtn.classList.remove('btn-gold-enabled');
+      }
+    });
+  </script>
+</body>
+</html>

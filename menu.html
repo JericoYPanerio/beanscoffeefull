@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beans Coffee | Menu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/styles.css" rel="stylesheet" />
+  <link rel="shortcut icon" href="assets/images/mainlogo.png">
+  <link rel="icon" href="assets/images/mainlogo.png">
+  <link rel="apple-touch-icon" href="assets/images/mainlogo.png">
+</head>
+<body>
+
+  <!-- MENU -->
+  <div id="menuPage" class="page menu-page" style="display:block;">
+    <div class="page-header">
+      <div id="greeting" class="greeting">Welcome, Guest</div>
+      <div class="profile-dropdown">
+        <button id="profileBtn" class="small-btn profile-btn" aria-expanded="false">Guest ▾</button>
+        <div id="profileMenu" class="profile-menu" style="display:none;">
+          <button id="logoutBtn" class="small-btn">Logout</button>
+          <div style="height:6px"></div>
+          <button id="animToggleBtn" class="small-btn" aria-pressed="false">🔁 Animations: On</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle Top Navbar Start -->
+<nav class="navbar navbar-expand-lg menu-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Beans Coffee</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+      aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="navbarMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="menunavbar.html">Menu</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Middle Top Navbar End -->
+
+    <h2 class="menu-title">MENU</h2>
+
+    <div class="menu-layout">
+      <main class="menu-main">
+        <div class="filter-buttons">
+          <button id="coffeeBtn" class="filter-btn active" onclick="showCoffee()">☕ Coffee-Based</button>
+          <button id="nonCoffeeBtn" class="filter-btn" onclick="showNonCoffee()">🥤 Non-Coffee</button>
+        </div>
+
+        <div id="coffeeMenu" class="menu-grid">
+      <div class="menu-item" onclick="showCustomPage('Caramel Macchiato',99,'https://images.unsplash.com/photo-1541167760496-1628856ab772')">
+  <div class="img-box"><img src="assets/images/coffeebased/caramelmachiatto.png" alt=""></div>
+  <h5>Caramel Macchiato</h5>
+  <div class="price">₱99</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Spanish Latte',99,'https://images.unsplash.com/photo-1523942839745-7848d4ab9b7d')">
+  <div class="img-box"><img src="assets/images/coffeebased/spanishlatte.png" alt=""></div>
+  <h5>Spanish Latte</h5>
+  <div class="price">₱99</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Dark Chocolate Mocha',99,'https://images.unsplash.com/photo-1509042239860-f550ce710b93')">
+  <div class="img-box"><img src="assets/images/coffeebased/darkchocomocha.png" alt=""></div>
+  <h5>Dark Chocolate Mocha</h5>
+  <div class="price">₱99</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('White Chocolate Mocha',99,'https://images.unsplash.com/photo-1529070538774-1843cb3265df')">
+  <div class="img-box"><img src="assets/images/coffeebased/whitechocomocha.png" alt=""></div>
+  <h5>White Chocolate Mocha</h5>
+  <div class="price">₱99</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Strawberry Mocha',99,'https://images.unsplash.com/photo-1551022379-17e5b97eea62')">
+  <div class="img-box"><img src="assets/images/coffeebased/strawberrymocha.png" alt=""></div>
+  <h5>Strawberry Mocha</h5>
+  <div class="price">₱99</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Butterscotch Coffee',99,'https://images.unsplash.com/photo-1509042239860-f550ce710b93')">
+  <div class="img-box"><img src="assets/images/coffeebased/butterscotchcoffee.png" alt=""></div>
+  <h5>Butterscotch Coffee</h5>
+  <div class="price">₱99</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Dark Matcha Latte',99,'https://images.unsplash.com/photo-1590080875831-1fc63fcd4c2d')">
+  <div class="img-box"><img src="assets/images/coffeebased/darkmatchalatte.png" alt=""></div>
+  <h5>Dark Matcha Latte</h5>
+  <div class="price">₱99</div>
+      </div>
+    </div>
+
+    <div id="nonCoffeeMenu" class="menu-grid" style="display:none;">
+      <div class="menu-item" onclick="showCustomPage('Strawberry Milk',79,'https://images.unsplash.com/photo-1542281286-9e0a16bb7366')">
+  <div class="img-box"><img src="assets/images/noncoffee/strawberrymilk.png" alt=""></div>
+  <h5>Strawberry Milk</h5>
+  <div class="price">₱79</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Blueberry Milk',79,'https://images.unsplash.com/photo-1560807707-8cc77767d783')">
+  <div class="img-box"><img src="assets/images/noncoffee/blueberrymilk.png" alt=""></div>
+  <h5>Blueberry Milk</h5>
+  <div class="price">₱79</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Mango Milk',79,'https://images.unsplash.com/photo-1560807707-8cc77767d783')">
+  <div class="img-box"><img src="assets/images/noncoffee/mangomilk.png" alt=""></div>
+  <h5>Mango Milk</h5>
+  <div class="price">₱79</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Butterscotch Milk',89,'https://images.unsplash.com/photo-1542367597-8d9f6b6f2f3b')">
+  <div class="img-box"><img src="assets/images/noncoffee/butterscotchmlik.png" alt=""></div>
+  <h5>Butterscotch Milk</h5>
+  <div class="price">₱89</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Dark Chocolate Milk',89,'https://images.unsplash.com/photo-1612197527762-9b1b5a54b1a6')">
+  <div class="img-box"><img src="assets/images/noncoffee/darkchocomilk.png" alt=""></div>
+  <h5>Dark Chocolate Milk</h5>
+  <div class="price">₱89</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('White Chocolate Milk',89,'https://images.unsplash.com/photo-1529070538774-1843cb3265df')">
+  <div class="img-box"><img src="assets/images/noncoffee/whitechocomilk.png" alt=""></div>
+  <h5>White Chocolate Milk</h5>
+  <div class="price">₱89</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Matcha Latte',89,'https://images.unsplash.com/photo-1590080875831-1fc63fcd4c2d')">
+  <div class="img-box"><img src="assets/images/noncoffee/matchalatte.png" alt=""></div>
+  <h5>Matcha Latte</h5>
+  <div class="price">₱89</div>
+      </div>
+
+      <div class="menu-item" onclick="showCustomPage('Strawberry Matcha Latte',89,'https://images.unsplash.com/photo-1551022379-17e5b97eea62')">
+  <div class="img-box"><img src="assets/images/noncoffee/strawberrymatchalatte.png" alt=""></div>
+  <h5>Strawberry Matcha Latte</h5>
+  <div class="price">₱89</div>
+      </div>
+    </div>
+
+  </div>
+ </main>
+    </div>
+
+    <div class="bottom-buttons">
+      <button class="bottom-btn" onclick="backToDNT()">CANCEL</button>
+      <button class="bottom-btn" onclick="openCart()">YOUR CART <span id="cartBadge" class="badge bg-danger" style="margin-left:8px; display:none;">0</span></button>
+    </div>
+  </div>
+
+<script src="assets/script/script.js"></script>
+<script>
+// Initialize menu
+document.addEventListener('DOMContentLoaded', function() {
+  updateCartBadge();
+});
+</script>
+<!-- Bootstrap JS (for modal) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Toast container -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="animToast" class="toast align-items-center text-white bg-secondary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div id="animToastBody" class="toast-body">Animations toggled</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

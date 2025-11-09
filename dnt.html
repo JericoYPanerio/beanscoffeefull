@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dine in or Take out</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/styles.css" rel="stylesheet" />
+  <link rel="shortcut icon" href="assets/images/mainlogo.png">
+  <link rel="icon" href="assets/images/mainlogo.png">
+  <link rel="apple-touch-icon" href="assets/images/mainlogo.png">
+</head>
+<body>
+<!-- DINE/TAKE -->
+<div id="dntPage" class="dnt-page">
+  <button class="small-btn dnt-back" onclick="backToLoginFromDNT()" aria-label="Back">← Back</button>
+
+  <h2 class="dnt-title">How would you like to enjoy your coffee?</h2>
+
+  <div class="dnt-actions">
+    <button class="dnt-btn" onclick="goToMenu()">Dine In</button>
+    <button class="dnt-btn" onclick="goToMenu()">Take Out</button>
+  </div>
+</div>
+
+<script src="assets/script/script.js"></script>
+<!-- Bootstrap JS (for modal) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OTP Verification</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/styles.css" rel="stylesheet" />
+  <link rel="shortcut icon" href="assets/images/mainlogo.png">
+  <link rel="icon" href="assets/images/mainlogo.png">
+  <link rel="apple-touch-icon" href="assets/images/mainlogo.png">
+</head>
+<body>
+  <div style="display:flex; align-items:center; justify-content:center; height:100vh;">
+    <div class="login-card" style="max-width:380px;">
+      <h3>OTP Verification</h3>
+      <p>Enter the 6-digit code sent to your phone</p>
+      <input id="otpInput" class="form-control mb-2" placeholder="Enter 6-digit OTP" maxlength="6">
+      <button id="confirmRegisterBtn" class="btn-gold w-100">Register</button>
+      <div style="margin-top:8px; text-align:center;"><a href="register.html">Back</a></div>
+    </div>
+  </div>
+
+  <!-- success modal -->
+  <div class="modal fade" id="regSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <div style="font-weight:800; color:var(--brown);">Successfully Created</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/script/script.js"></script>
+  <script>
+    document.getElementById('confirmRegisterBtn').onclick = function(){
+      const entered = document.getElementById('otpInput').value.trim();
+  if(entered.length!==6){ showAlert('Please enter the 6-digit code','OTP Required'); return; }
+  const ok = verifyOTP(entered);
+  if(!ok){ showAlert('Invalid OTP','OTP Invalid'); return; }
+      // finalize registration
+      const payload = JSON.parse(localStorage.getItem('beans_pending_registration')||'null');
+  if(!payload){ showAlert('No registration found','Registration Error'); return; }
+      // save user
+      saveRegisteredUser(payload.username, payload.password, payload.phone);
+      // show success modal then redirect to login
+      const modalEl = document.getElementById('regSuccessModal');
+      const modal = new bootstrap.Modal(modalEl);
+      modal.show();
+      setTimeout(()=>{ modal.hide(); window.location.href='login.html'; }, 1400);
+    };
+  </script>
+</body>
+</html>

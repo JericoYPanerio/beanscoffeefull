@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Added to Cart</title>
+  <link href="assets/css/styles.css" rel="stylesheet" />
+  <link rel="shortcut icon" href="assets/images/mainlogo.png">
+  <link rel="icon" href="assets/images/mainlogo.png">
+  <link rel="apple-touch-icon" href="assets/images/mainlogo.png">
+  <style>
+    body{ display:flex; align-items:center; justify-content:center; height:100vh; margin:0; background:#fff; }
+    .added-card{ text-align:center; padding:28px; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.06); background:#fdfaf6; }
+    .added-card h2{ font-family:'Fredoka One',cursive; color:var(--brown); margin-bottom:12px; }
+    .added-gif{ width:220px; height:220px; object-fit:contain; display:block; margin:0 auto 8px; }
+    .sub{ color:#666; }
+  </style>
+</head>
+<body>
+  <div class="added-card">
+    <img class="added-gif" src="assets/images/addedtocart.gif" alt="added">
+    <h2>Added to Cart</h2>
+    <div class="sub">You'll be redirected back to the menu shortly...</div>
+  </div>
+
+  <script>
+    // wait 3 seconds then go back to menu
+    setTimeout(function(){
+      window.location.href = 'menu.html';
+    }, 3000);
+  </script>
+</body>
+</html>
